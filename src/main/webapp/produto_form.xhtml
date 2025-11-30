@@ -1,0 +1,60 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" template="/WEB-INF/template.xhtml">
+
+	<ui:define name="corpo">
+
+		<f:metadata>
+			<f:viewParam name="id" value="#{produtoMB.idSelecionado}" />
+			<f:viewAction action="#{produtoMB.carregarPorId}" />
+		</f:metadata>
+
+		<h:form>
+			<p:panel
+				header="#{produtoMB.produto.id == null ? 'Novo Produto' : 'Editar Produto'}">
+				<p:messages showDetail="false" closable="true">
+					<p:autoUpdate />
+				</p:messages>
+
+				<div class="ui-fluid">
+
+					<p:panelGrid columns="2" layout="grid"
+						styleClass="ui-panelgrid-blank sem-bordas"
+						columnClasses="ui-grid-col-2, ui-grid-col-10">
+
+						<p:outputLabel for="nome" value="Nome:" style="font-weight: bold" />
+						<p:inputText id="nome" value="#{produtoMB.produto.nome}"
+							required="true" maxlength="60" validatorMessage="O nome não pode ter mais de 60 caracteres."
+							requiredMessage="O nome do produto deve ser informado." >
+                            <f:validateLength maximum="60" />
+                        </p:inputText>
+
+						<p:outputLabel for="preco" value="Preço:"
+							style="font-weight: bold" />
+						<p:inputNumber id="preco" value="#{produtoMB.produto.preco}"
+							symbol="R$ " decimalSeparator="," thousandSeparator="."
+							required="true" minValue="0"
+							requiredMessage="O valor do produto deve ser informado." />
+
+						<p:outputLabel for="ativo" value="Ativo:"
+							style="font-weight: bold" />
+						<p:toggleSwitch id="ativo" value="#{produtoMB.produto.ativo}" />
+
+					</p:panelGrid>
+				</div>
+
+				<f:facet name="footer">
+					<p:commandButton value="Salvar" action="#{produtoMB.salvar}"
+						update="@form" icon="pi pi-check" styleClass="ui-button-primary"
+						style="margin-right: 10px;" />
+
+					<p:button value="Cancelar" outcome="produto_lst" icon="pi pi-times"
+						styleClass="ui-button-secondary" />
+				</f:facet>
+			</p:panel>
+		</h:form>
+
+	</ui:define>
+</ui:composition>

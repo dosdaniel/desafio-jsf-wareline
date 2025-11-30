@@ -1,0 +1,128 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" template="/WEB-INF/template.xhtml">
+
+	<ui:define name="corpo">
+
+		<h:form id="formList">
+			<p:growl id="msgs" showDetail="true" life="4000" />
+
+			<div
+				style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+				<h2 style="color: #2c3e50; font-weight: 600; margin: 0;">Produtos</h2>
+
+				<p:button value="Novo Produto" outcome="produto_form"
+					icon="pi pi-plus" styleClass="ui-button-success" />
+			</div>
+
+			<p:panel header="Filtros de Pesquisa" style="margin-bottom: 20px"
+				toggleable="true">
+
+				<div class="ui-fluid">
+					<p:panelGrid columns="4" layout="grid"
+						styleClass="ui-panelgrid-blank"
+						columnClasses="ui-grid-col-2, ui-grid-col-5, ui-grid-col-3, ui-grid-col-2">
+
+						<h:panelGroup>
+							<p:outputLabel value="ID" for="filtroId"
+								style="font-weight: bold; display: block; margin-bottom: 5px" />
+							<p:inputText id="filtroId" value="#{produtoMB.filtroId}" />
+						</h:panelGroup>
+
+						<h:panelGroup>
+							<p:outputLabel value="Descrição" for="filtroNome"
+								style="font-weight: bold; display: block; margin-bottom: 5px" />
+							<p:inputText id="filtroNome" value="#{produtoMB.filtroNome}" />
+						</h:panelGroup>
+
+						<h:panelGroup>
+							<p:outputLabel value="Status" for="filtroAtivo"
+								style="font-weight: bold; display: block; margin-bottom: 5px" />
+							<p:selectOneMenu id="filtroAtivo"
+								value="#{produtoMB.filtroAtivo}">
+								<f:selectItem itemLabel="Todos" itemValue="#{null}"
+									noSelectionOption="true" />
+								<f:selectItem itemLabel="Ativos" itemValue="#{true}" />
+								<f:selectItem itemLabel="Inativos" itemValue="#{false}" />
+							</p:selectOneMenu>
+						</h:panelGroup>
+
+						<h:panelGroup>
+							<p:outputLabel value="Acoes"
+								style="display: block; margin-bottom: 5px; visibility: hidden;" />
+
+							<div style="display: flex; gap: 10px; justify-content: flex-end;">
+								
+								<p:commandButton value="Pesquisar"
+									action="#{produtoMB.pesquisar}" update="@form"
+									icon="pi pi-search" styleClass="ui-button-primary" 
+									style="width: 100%;"/>
+									
+								</div>
+						</h:panelGroup>
+					</p:panelGrid>
+				</div>
+
+			</p:panel>
+
+			<p:panel header="Tabela de Produtos" toggleable="true">
+
+				<p:dataTable value="#{produtoMB.produtos}" var="p"
+					emptyMessage="Nenhum registro encontrado." rows="10"
+					paginator="true" paginatorPosition="bottom">
+
+					<p:column headerText="ID" width="80" style="text-align: center"
+						sortBy="#{p.id}">
+						<h:outputText value="#{p.id}" />
+					</p:column>
+
+					<p:column headerText="Nome" sortBy="#{p.nome}">
+						<h:outputText value="#{p.nome}" />
+					</p:column>
+
+					<p:column headerText="Preço" width="120" style="text-align: center"
+						sortBy="#{p.preco}">
+						<h:outputText value="#{p.preco}">
+							<f:convertNumber type="currency" currencySymbol="R$"
+								locale="pt_BR" />
+						</h:outputText>
+					</p:column>
+
+					<p:column headerText="Ativo" width="100" style="text-align: center"
+						sortBy="#{p.ativo}">
+						<p:tag value="#{p.ativo ? 'Sim' : 'Não'}"
+							severity="#{p.ativo ? 'success' : 'danger'}" />
+					</p:column>
+
+					<p:column headerText="Ações" width="120" style="text-align: center">
+						<p:button icon="pi pi-pencil" outcome="produto_form"
+							styleClass="ui-button-warning ui-button-flat"
+							style="margin-right: 5px;">
+							<f:param name="id" value="#{p.id}" />
+						</p:button>
+
+						<p:commandButton icon="pi pi-trash"
+							action="#{produtoMB.excluir(p)}" update="@form"
+							styleClass="ui-button-danger ui-button-flat">
+							<p:confirm header="Confirmação" message="Excluir produto?"
+								icon="pi pi-exclamation-triangle" />
+						</p:commandButton>
+					</p:column>
+
+				</p:dataTable>
+
+			</p:panel>
+
+			<p:confirmDialog global="true" showEffect="fade" hideEffect="fade"
+				responsive="true" width="350">
+				<p:commandButton value="Não" type="button"
+					styleClass="ui-confirmdialog-no ui-button-flat" />
+				<p:commandButton value="Sim" type="button"
+					styleClass="ui-confirmdialog-yes" />
+			</p:confirmDialog>
+		</h:form>
+
+	</ui:define>
+</ui:composition>

@@ -1,0 +1,35 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/WEB-INF/template.xhtml">
+
+	<ui:define name="corpo">
+
+		<div style="text-align: center; margin-top: 40px;">
+			
+			<h1 style="color: #2c3e50; font-size: 2.5rem; margin-bottom: 10px;">
+				Seja Bem-vindo!
+			</h1>
+
+			<p style="color: #7f8c8d; font-size: 1.2rem; margin-bottom: 40px;">
+				Desafio Wareline - Daniel Oliveira de Sousa</p>
+
+			<div style="max-width: 800px; margin: 0 auto;">
+				<h:outputLink value="https://www.wareline.com.br/" target="_blank"
+					title="Visitar site da Wareline">
+
+					<h:graphicImage library="images" name="empresa.png"
+						alt="Sede da Empresa"
+						style="width: 100%; max-height: 500px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.2s;"
+						onmouseover="this.style.transform='scale(1.02)'"
+						onmouseout="this.style.transform='scale(1.00)'" />
+
+				</h:outputLink>
+			</div>
+
+		</div>
+
+	</ui:define>
+
+</ui:composition>
